@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Honeycomb arrays: the radius bound r <= 41"
+  description: >-
+    A honeycomb array is a hexagonal analogue of a Costas array: 2r+1 dots in a
+    hexagon of radius r, one in each row of each of the three directions, with
+    all differences between distinct dots distinct. Blackburn, Panoui, Paterson
+    and Stinson conjectured (arXiv:0911.2384, Conjecture 1) that there are
+    exactly twelve such arrays up to symmetry; the bound quoted there is
+    r <= 643. This formalization proves, with the definitions of
+    google-deepmind/formal-conjectures, that every honeycomb array has radius at
+    most 41, that there are finitely many arrays up to symmetry and at least
+    twelve. The proof development also classifies the radii 0 to 3 and reduces
+    the conjecture to a finite check over the radii 4 to 41. The conjecture
+    itself remains open.
+  authors:
+    - "Samuel De Queiroz"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Samuel De Queiroz"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B10", "05B30"]
+
+sources:
+  - title: "Radius bound r <= 41 for honeycomb arrays, by an additive-energy argument and integer certificates checked in the Lean kernel"
+    type: original-proof
+    relationship: other
+    note: "To our knowledge first presented in this formalization (December 2026). The search for prior work did not cover the 2012 PhD thesis of A. Panoui, whose full text could not be accessed; no priority is claimed."
+  - title: "Honeycomb arrays"
+    authors:
+      - "Simon R. Blackburn"
+      - "Anastasia Panoui"
+      - "Maura B. Paterson"
+      - "Douglas R. Stinson"
+    id: "arXiv:0911.2384"
+    type: article
+    location: "https://arxiv.org/abs/0911.2384 ; Electron. J. Combin. 17 (2010) R172, doi:10.37236/444"
+    relationship: background
+    note: "Source of the definitions (Corollary 2 for the centred form), of the twelve known arrays (Figures 7 to 11) and of Conjecture 1."
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Two-dimensional patterns with distinct differences: constructions, bounds and maximal anticodes"
+    authors:
+      - "Simon R. Blackburn"
+      - "Tuvi Etzion"
+      - "Keith M. Martin"
+      - "Maura B. Paterson"
+    id: "arXiv:0811.3832"
+    type: article
+    location: "https://arxiv.org/abs/0811.3832"
+    relationship: background
+    note: "Corollary 12: finitely many honeycomb arrays, none with 1289 or more dots (r <= 643)."
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Formal Conjectures: FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean"
+    type: formalization
+    relationship: other
+    note: "The definitions IsHoneycomb and orbit are copied verbatim from this file (Apache License 2.0)."
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean"
+    relationship: builds-on
+    note: "Statement of the conjecture (research open); same definitions."
+  - id: "https://github.com/seryn33/wowii-lean/tree/8664179ae24dcba3878410dbd08bf2fd64fd4948/fc3"
+    relationship: other
+    note: "The same proof development, by the same author, built against formal-conjectures e7cc25ef with Lean v4.34.1; it also contains the audit file AuditFC3Honey.lean."
+
+status:
+  scope: >-
+    Formalized and proved: every honeycomb array has radius r <= 41
+    (radius_le_41); there are finitely many arrays up to symmetry
+    (finite_orbits); there are at least twelve (twelve_le_orbits). The proof
+    development also proves the classification of the radii 0 to 3
+    (FC3Honey.early_classification) and an equivalence between the conjecture
+    and a finite check over the radii 4 to 41 (FC3Honey.reduction); these two
+    are not advertised in Challenge.lean because they use auxiliary
+    definitions. Not formalized: the conjecture itself (exactly twelve
+    arrays); an integer certificate excluding r = 41 that was checked only
+    outside Lean; the exhaustive search up to radius 13, which is not new
+    (already reported complete in arXiv:0911.2384).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "Codex CLI (codex exec), reasoning effort ultra"
+      tool_setup: "Autonomous agent with a Lean 4 toolchain, Python and C++ for searching certificates; independent re-verification (fresh build, leanchecker, axiom audit) by a separate AI assistant (Grok Bot)"
+      cost:
+        wall_time: "about 52 minutes for the agent run (17 December 2026, 13:37 to 14:29 CET), plus independent verification"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple Mac)"
+      prompting_notes: "The agent was asked to attempt open statements of formal-conjectures and to deliver self-contained Lean files with no sorry and only standard axioms, together with a report separating Lean proofs from computations outside Lean."
+  spend_usd: "subscription-based"
+  notes: "The proofs were produced by an AI agent under the supervision of the author, who chose the targets, reviewed the reports and the statements, and requested independent verification before publication."
+
+fidelity:
+  divergences: "none known; the definitions are those of formal-conjectures (centred form of Corollary 2 of arXiv:0911.2384), restated over Mathlib only"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "Statement audit: the definitions are verbatim copies of formal-conjectures; in the companion repository seryn33/wowii-lean the results are checked against the formal-conjectures declarations with type_of% (AuditFC3Honey.lean). Kernel replay with leanchecker; #print axioms gives only propext, Classical.choice and Quot.sound. No human mathematical review of the proof."
+
+alignment:
+  namespace: "HoneycombArrays"
+  statements:
+    - source: "arXiv:0911.2384, Corollary 2 and Section 4 (bound r <= 643)"
+      lean: "HoneycombArrays.radius_le_41"
+      module: "Solution"
+      status: proved
+      note: "Improves the quoted bound r <= 643 to r <= 41."
+    - source: "arXiv:0811.3832, Corollary 12 (finiteness)"
+      lean: "HoneycombArrays.finite_orbits"
+      module: "Solution"
+      status: proved
+      note: "Finitely many orbits under the twelve symmetries."
+    - source: "arXiv:0911.2384, Figures 7 to 11 (twelve known arrays)"
+      lean: "HoneycombArrays.twelve_le_orbits"
+      module: "Solution"
+      status: proved
+      note: "Lower bound of Conjecture 1; the conjecture (equality) remains open."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the statement and definitions; the Lean FRO for Lean 4 and its checkers."

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HoneycombArrays.radius_le_41",
+    "HoneycombArrays.finite_orbits",
+    "HoneycombArrays.twelve_le_orbits"
+  ],
+  "definition_names": [
+    "HoneycombArrays.IsHoneycomb",
+    "HoneycombArrays.orbit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
