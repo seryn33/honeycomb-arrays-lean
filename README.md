@@ -11,10 +11,16 @@ Conjecture 1: exactly twelve arrays) remains open.
 - `HoneycombArrays/`: the proof development (`Defs.lean`, `Reduction.lean`). `Reduction.lean` also proves
   the classification of the radii 0 to 3 and a reduction of the conjecture to the radii 4 to 41.
 - `comparator.json`, `formalization.yaml`: Palomar metadata.
-- `.github/workflows/ci.yml`, `scripts/audit.lean`: continuous integration (build and axiom audit).
+- `.github/workflows/ci.yml`, `scripts/axiom-audit.lean.in`: continuous integration (source and metadata checks,
+  build and axiom audit of the three advertised theorems and of the main auxiliary results,
+  including `FC3Honey.early_classification` and `FC3Honey.reduction`).
 
 Build: `lake exe cache get`, then `lake build` (`HoneycombArrays.Reduction` takes about 270 s).
-Axiom audit: `lake env lean scripts/audit.lean`.
+Axiom audit: `lake env lean --stdin < scripts/axiom-audit.lean.in`.
+Source and metadata checks: `python3 scripts/check-lean-sources.py` and
+`ruby scripts/validate-formalization.rb`. The CI does not run the comparator; run
+`scripts/verify-comparator.sh` to check that `Solution.lean` proves exactly the statements of
+`Challenge.lean`.
 
 ## Prior work and the 2012 thesis of A. Panoui
 
@@ -58,5 +64,5 @@ Combined with the bound $r \le 41$ proved here, the radii that remain to be clas
 $15 \le r \le 41$, that is 27 values of the radius, including $r = 22$, where a class is known but
 exhaustiveness is not established.
 
-The proofs were produced with substantial assistance from AI models under the author's supervision.
+The proofs were produced by an AI agent under the author's supervision and are checked by the Lean kernel. The additional verification was run by a separate AI assistant; there has been no independent human mathematical review of the proof.
 See `formalization.yaml` for the scope, prior work and limitations. Apache License 2.0.

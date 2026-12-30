@@ -14,11 +14,15 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Source and metadata checks
+        run: |
+          python3 scripts/check-lean-sources.py
+          ruby scripts/validate-formalization.rb
       - uses: leanprover/lean-action@v1
         with:
           build: true
       - name: Axiom audit
-        run: lake env lean scripts/audit.lean
+        run: lake env lean --stdin < scripts/axiom-audit.lean.in
       - name: No sorry in the proof sources
         run: |
           if grep -n -w sorry Solution.lean HoneycombArrays/*.lean HoneycombArrays.lean; then

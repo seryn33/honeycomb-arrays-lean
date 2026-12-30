@@ -1,0 +1,29 @@
+import Solution
+
+/-!
+Axiom audit for CI. Prints the axioms of the three advertised theorems and of the main auxiliary
+results (`FC3Honey.coarse_bound`, `FC3Honey.radius_bound`, `FC3Honey.tight_bound`,
+`FC3Honey.early_classification`, `FC3Honey.reduction`) and fails if any of them depends on an
+axiom other than `propext`, `Classical.choice` and `Quot.sound` (in particular on `sorryAx`).
+
+This file is deliberately not named `*.lean`: it is run with
+`lake env lean --stdin < scripts/axiom-audit.lean.in`, and as a plain Lean script it does not
+need (and should not use) the `module` header that `scripts/check-lean-sources.py` requires of
+every `.lean` source.
+-/
+
+open Lean in
+run_cmd do
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let targets : List Name :=
+    [``HoneycombArrays.radius_le_41, ``HoneycombArrays.finite_orbits,
+     ``HoneycombArrays.twelve_le_orbits, ``FC3Honey.coarse_bound,
+     ``FC3Honey.radius_bound, ``FC3Honey.tight_bound,
+     ``FC3Honey.early_classification, ``FC3Honey.reduction]
+  for t in targets do
+    let axs ← Lean.collectAxioms t
+    logInfo m!"{t} depends on axioms: {axs.toList}"
+    for a in axs do
+      unless allowed.contains a do
+        throwError "{t} depends on unexpected axiom {a}"
+  logInfo "axiom audit passed"

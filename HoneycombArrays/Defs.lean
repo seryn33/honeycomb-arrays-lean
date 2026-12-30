@@ -1,6 +1,12 @@
 /-
 Copyright 2026 Samuel De Queiroz (Prompt ID)
 
+Portions (the definitions `IsHoneycomb` and `orbit`) are copied from
+google-deepmind/formal-conjectures, commit e7cc25ef,
+FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean:
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
