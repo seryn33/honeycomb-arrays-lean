@@ -55,7 +55,7 @@ sources:
   - title: "Radius bound r <= 41 for honeycomb arrays, by an additive-energy argument and integer certificates checked in the Lean kernel"
     type: other
     relationship: other
-    note: "Separate contribution of this formalization: the selected result radius_le_41 (every honeycomb array has radius at most 41) improves the published bound r <= 643 of arXiv:0811.3832, Corollary 12. To our knowledge it is first presented in this formalization (December 2026). The search for prior work did not cover the 2012 PhD thesis of A. Panoui, whose full text could not be accessed; no priority is claimed."
+    note: "Separate contribution of this formalization: the selected result radius_le_41 (every honeycomb array has radius at most 41) improves the published bound r <= 643 of arXiv:0811.3832, Corollary 12. To our knowledge it is first presented in this formalization (December 2026). The 2012 PhD thesis of A. Panoui (Anastasia Panoui, Wide-Sense Fingerprinting Codes and Honeycomb Arrays, PhD thesis, Royal Holloway, University of London, February 2012, Chapter 7, pp. 109-135, https://repository.royalholloway.ac.uk/file/0069d024-bc20-0d25-c1ab-ce87655766f0/8/2012panouiaphd.pdf) has since been consulted in full. On p. 119 it reports that honeycomb arrays do not exist for r >= 664, i.e. r <= 663, a weaker bound than the r <= 643 of arXiv:0811.3832 and arXiv:0911.2384, and on pp. 125-127 it completes the enumeration up to r = 14. It contains no stronger upper bound than r <= 643."
   - title: "Formal Conjectures: FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean"
     authors:
       - "The Formal Conjectures Authors"

@@ -1,0 +1,28 @@
+name: Lean CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Axiom audit
+        run: lake env lean scripts/audit.lean
+      - name: No sorry in the proof sources
+        run: |
+          if grep -n -w sorry Solution.lean HoneycombArrays/*.lean HoneycombArrays.lean; then
+            echo "sorry found in proof sources"
+            exit 1
+          fi
+          echo "no sorry in Solution.lean, HoneycombArrays.lean or HoneycombArrays/"
