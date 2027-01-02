@@ -111,7 +111,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "Grok Bot (automated verification system: fresh build, kernel replay, axiom audit)"
   notes: "Statement audit: the definitions are verbatim copies of formal-conjectures; in the companion repository seryn33/wowii-lean the results are checked against the formal-conjectures declarations with type_of% (AuditFC3Honey.lean). Kernel replay with leanchecker; #print axioms gives only propext, Classical.choice and Quot.sound. No human mathematical review of the proof."
 
 alignment:
